@@ -1,0 +1,224 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+:root {
+  color-scheme: light;
+
+  /* ---------- WARNA: ganti di sini saja ---------- */
+  --telur: #fcfcfc; /* dominan, eggshell */
+  --krem: #fffae3; /* sekunder, cornsilk */
+  --pink: #f7567c; /* aksen, bright pink */
+  --tinta: #2a1a1f; /* teks */
+
+  /* turunan dari empat warna di atas */
+  --pink-tua: #bd2a51; /* pink untuk teks dan ikon kecil, kontrasnya cukup */
+  --pink-muda: #ffe1e5;
+  --tinta-pudar: #6d5a60;
+
+  --background: var(--telur);
+  --foreground: var(--tinta);
+  --card: #ffffff;
+  --card-foreground: var(--tinta);
+  --primary: var(--pink);
+  --primary-foreground: #ffffff;
+  --muted: #f5f0ee;
+  --muted-foreground: var(--tinta-pudar);
+  --accent: var(--krem);
+  --accent-foreground: var(--tinta);
+  --border: #f0e8e6;
+  --input: #f0e8e6;
+  --ring: var(--pink);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-krem: var(--krem);
+  --color-pink: var(--pink);
+  --color-pink-tua: var(--pink-tua);
+  --color-pink-muda: var(--pink-muda);
+  --color-tinta: var(--tinta);
+  --font-sans: var(--huruf-utama), system-ui, sans-serif;
+  --font-tangan: var(--huruf-tangan), "Segoe Print", cursive;
+  --shadow-kartu: 0 0 0 1px rgb(120 60 70 / 0.07), 0 1px 2px rgb(120 60 70 / 0.04), 0 24px 48px -30px rgb(150 50 75 / 0.28);
+  --shadow-jendela: 0 0 0 1px rgb(120 50 65 / 0.08), 0 4px 10px rgb(120 50 65 / 0.05), 0 60px 90px -36px rgb(160 30 65 / 0.5);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 4rem; /* setinggi navbar */
+    @media (min-width: 768px) {
+      scroll-padding-top: 4.75rem;
+    }
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    overflow-x: clip;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+}
+
+@utility judul-besar {
+  font-size: clamp(3.9rem, 10vw, 7.9rem);
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: -0.055em;
+}
+
+@utility judul {
+  font-size: clamp(2.35rem, 5.2vw, 4.1rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.042em;
+}
+
+@utility wadah {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 76rem;
+  padding-inline: 1rem;
+  @media (min-width: 640px) {
+    padding-inline: 1.5rem;
+  }
+}
+
+/* bagian yang dituju menu: judulnya berhenti pas di bawah navbar */
+@utility jangkar {
+  scroll-margin-top: -4.5rem;
+  @media (min-width: 768px) {
+    scroll-margin-top: -6.75rem;
+  }
+}
+
+/* gradasi lembut dari putih telur, ke krem, ke pink */
+.latar-senja {
+  background:
+    radial-gradient(60% 34% at 88% 74%, rgb(247 86 124 / 0.5), transparent 72%),
+    radial-gradient(64% 30% at 8% 86%, rgb(247 86 124 / 0.62), transparent 74%),
+    linear-gradient(180deg, var(--telur) 0%, var(--krem) 34%, #ffeede 52%, #ffc6cd 78%, #fb8ba4 100%);
+}
+
+/* sinar yang mengelilingi kartu */
+@property --sudut {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+.sinar::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1.5px;
+  border-radius: inherit;
+  background: conic-gradient(from var(--sudut), transparent 58%, #ffc2cd 80%, #fff 90%, transparent 97%);
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  pointer-events: none;
+}
+
+/* cahaya yang ikut kursor */
+.sorot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(22rem circle at var(--mx, 50%) var(--my, 0%), rgb(255 225 229 / 0.85), transparent 65%);
+  opacity: 0;
+  transition: opacity 0.35s;
+  pointer-events: none;
+}
+.sorot.terang::after {
+  background: radial-gradient(22rem circle at var(--mx, 50%) var(--my, 0%), rgb(255 255 255 / 0.28), transparent 65%);
+}
+@media (hover: hover) {
+  .sorot:hover::after {
+    opacity: 1;
+  }
+}
+
+@keyframes putar-sinar {
+  to {
+    --sudut: 360deg;
+  }
+}
+@keyframes naik {
+  from {
+    opacity: 0;
+    transform: translateY(26px);
+    filter: blur(8px);
+  }
+}
+@keyframes muncul {
+  from {
+    opacity: 0;
+    transform: translateY(44px) scale(0.985);
+  }
+}
+@keyframes kedip {
+  50% {
+    opacity: 0;
+  }
+}
+@keyframes jepret {
+  0% {
+    opacity: 0.95;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.caret {
+  animation: kedip 1s steps(1) infinite;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sinar::before {
+    animation: putar-sinar 5s linear infinite;
+  }
+  .naik {
+    animation: naik 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation-delay: calc(var(--urut, 0) * 90ms);
+  }
+  /* masuk saat digulir, tanpa JavaScript; browser lama langsung menampilkan isinya */
+  @supports (animation-timeline: view()) {
+    .muncul {
+      animation: muncul linear both;
+      animation-timeline: view();
+      animation-range: entry 5% entry 60%;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  ::before,
+  ::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

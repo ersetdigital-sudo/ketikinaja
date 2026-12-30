@@ -1,0 +1,45 @@
+import { FileText, Mail, PenLine, Table2, Zap, type LucideIcon } from "lucide-react";
+
+export type IdLayanan = "biasa" | "kilat" | "rapi" | "tabel" | "surat";
+
+export type Layanan = {
+  id: IdLayanan;
+  nama: string;
+  ket: string;
+  satuan: string;
+  /** Angka saja, tanpa titik. Isi null kalau mau tampil "Tanya dulu". */
+  harga: number | null;
+  /** Lama pengerjaan. Kosongkan "" kalau disepakati di chat. */
+  waktu: string;
+  ikon: LucideIcon;
+};
+
+/* ============================================================
+   PENGATURAN: semua yang sering diganti ada di berkas ini
+   ============================================================ */
+export const situs = {
+  nama: "Ketikin Aja",
+  deskripsi:
+    "Kamu foto, aku ketik. Catatan tulisan tangan atau file berantakan jadi Word dan PDF yang rapi, mulai Rp2.500 per halaman.",
+
+  /** Boleh ditulis 0812... atau 62812... Selama kosong, tombol kirim membuka penghitung harga. */
+  whatsapp: "",
+
+  /** true = tampilkan tanda "masih draf" selama nomor WhatsApp kosong. */
+  draf: true,
+};
+
+export const layanan: Layanan[] = [
+  { id: "biasa", nama: "Ketik biasa", ket: "Dari foto, scan, atau tulisan tangan.", satuan: "halaman", harga: 2500, waktu: "3 hari", ikon: PenLine },
+  { id: "kilat", nama: "Ketik kilat", ket: "Sama rapinya, buat yang udah mepet.", satuan: "halaman", harga: 5000, waktu: "1 hari", ikon: Zap },
+  { id: "rapi", nama: "Rapihin dokumen", ket: "Margin, spasi, nomor halaman, daftar isi.", satuan: "halaman", harga: 3000, waktu: "", ikon: FileText },
+  { id: "tabel", nama: "Tabel ke Excel", ket: "Dari foto tabel atau catatan angka.", satuan: "halaman", harga: null, waktu: "", ikon: Table2 },
+  { id: "surat", nama: "Surat dan CV", ket: "Isinya dari kamu, tampilannya aku rapiin.", satuan: "dokumen", harga: null, waktu: "", ikon: Mail },
+];
+
+export const tanyaJawab = [
+  { t: "Bisa sekalian kerjain tugasnya?", j: "Nggak bisa, yang mikir tetap kamu. Aku bagian ngetik dan ngerapiin aja." },
+  { t: "Tulisanku kayak resep dokter, gimana?", j: "Kirim aja dulu fotonya. Kata yang aku ragu bakal aku tanyain, nggak aku tebak." },
+  { t: "Halamannya banyak banget, sanggup?", j: "Bisa, tapi waktunya kita sepakatin dulu. Mending jujur di awal daripada telat di akhir." },
+  { t: "Filenya aman?", j: "Cuma aku pakai buat ngerjain pesanan kamu, dan nggak aku bagiin ke siapa-siapa." },
+];
