@@ -99,7 +99,7 @@ Berkasnya sudah diubah dari versi aslinya: warna, label bahasa Indonesia, ukuran
 | --- | --- | --- |
 | Next.js, React | kerangka halaman | MIT |
 | Tailwind CSS, tw-animate-css | gaya dan animasi | MIT |
-| Radix UI | akordeon, slider, pilihan layanan | MIT |
+| Radix UI | slider, pilihan layanan, buka-tutup isi pesan | MIT |
 | Motion | gerak saat digulir | MIT |
 | NumberFlow | angka harga yang bergulir | MIT |
 | Lucide | ikon | ISC |

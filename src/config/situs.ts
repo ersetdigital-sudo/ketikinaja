@@ -38,8 +38,8 @@ export const layanan: Layanan[] = [
 ];
 
 export const tanyaJawab = [
-  { t: "Bisa sekalian kerjain tugasnya?", j: "Nggak bisa, yang mikir tetap kamu. Aku bagian ngetik dan ngerapiin aja." },
-  { t: "Tulisanku kayak resep dokter, gimana?", j: "Kirim aja dulu fotonya. Kata yang aku ragu bakal aku tanyain, nggak aku tebak." },
-  { t: "Halamannya banyak banget, sanggup?", j: "Bisa, tapi waktunya kita sepakatin dulu. Mending jujur di awal daripada telat di akhir." },
-  { t: "Filenya aman?", j: "Cuma aku pakai buat ngerjain pesanan kamu, dan nggak aku bagiin ke siapa-siapa." },
+  { t: "Bisa sekalian kerjain tugasnya?", singkat: "Nggak bisa.", j: "Yang mikir tetap kamu. Aku bagian ngetik dan ngerapiin aja." },
+  { t: "Tulisanku kayak resep dokter, gimana?", singkat: "Fotoin aja.", j: "Kata yang aku ragu bakal aku tanyain, nggak aku tebak." },
+  { t: "Halamannya banyak banget, sanggup?", singkat: "Bisa.", j: "Tapi waktunya kita sepakatin dulu. Mending jujur di awal daripada telat di akhir." },
+  { t: "Filenya aman?", singkat: "Aman.", j: "Cuma aku pakai buat ngerjain pesanan kamu, dan nggak aku bagiin ke siapa-siapa." },
 ];
