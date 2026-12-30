@@ -22,6 +22,7 @@ export const metadata: Metadata = {
   description: situs.deskripsi,
   applicationName: situs.nama,
   alternates: { canonical: "/" },
+  verification: { google: "Kbfrq4H8UqepvzCv6itq-6j8QpmfrewB9VG_t4vPDOw" },
   robots: { index: true, follow: true, "max-snippet": -1, "max-image-preview": "large" },
   icons: { icon: { url: ikon, type: "image/svg+xml" } },
   openGraph: { url: "/", siteName: situs.nama, title: situs.judul, description: situs.deskripsi, locale: "id_ID", type: "website" },
