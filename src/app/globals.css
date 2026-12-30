@@ -89,7 +89,7 @@
 }
 
 @utility judul {
-  font-size: clamp(2.35rem, 5.2vw, 4.1rem);
+  font-size: clamp(2.1rem, 4vw, 3.1rem);
   font-weight: 800;
   line-height: 1;
   letter-spacing: -0.042em;
