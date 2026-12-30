@@ -17,10 +17,15 @@ const ikon =
   );
 
 export const metadata: Metadata = {
-  title: situs.nama,
+  metadataBase: new URL(situs.url),
+  title: situs.judul,
   description: situs.deskripsi,
+  applicationName: situs.nama,
+  alternates: { canonical: "/" },
+  robots: { index: true, follow: true, "max-snippet": -1, "max-image-preview": "large" },
   icons: { icon: { url: ikon, type: "image/svg+xml" } },
-  openGraph: { title: `${situs.nama}: kamu foto, aku ketik`, description: situs.deskripsi, locale: "id_ID", type: "website" },
+  openGraph: { url: "/", siteName: situs.nama, title: situs.judul, description: situs.deskripsi, locale: "id_ID", type: "website" },
+  twitter: { card: "summary_large_image" },
 };
 
 export const viewport: Viewport = { themeColor: "#fcfcfc" };

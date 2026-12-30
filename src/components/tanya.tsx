@@ -1,4 +1,5 @@
 import { tanyaJawab } from "@/config/situs";
+import { tanyaPraktis } from "@/lib/tanya";
 import { cn } from "@/lib/utils";
 
 /* Contoh kata yang meragukan: ditanya balik, bukan ditebak. */
@@ -55,6 +56,14 @@ export function Tanya() {
             </article>
           );
         })}
+      </div>
+      <div className="mt-10 grid gap-x-16 gap-y-8 md:mt-12 md:grid-cols-2">
+        {tanyaPraktis.map((q) => (
+          <article key={q.t}>
+            <h3 className="text-xl leading-snug font-extrabold tracking-[-0.02em]">{q.t}</h3>
+            <p className="mt-2 max-w-[58ch] leading-relaxed text-muted-foreground">{q.j}</p>
+          </article>
+        ))}
       </div>
     </section>
   );

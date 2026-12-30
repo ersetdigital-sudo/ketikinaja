@@ -1,84 +1,61 @@
 "use client";
 
-import { useRef, type PointerEvent } from "react";
-import { ArrowUpRight } from "lucide-react";
-import { useInView } from "motion/react";
+import { ArrowRight } from "lucide-react";
 
 import type { IdLayanan } from "@/config/situs";
 import { cariLayanan, rupiah } from "@/lib/pesan";
 import { cn } from "@/lib/utils";
 
-import { usePilihan } from "./pilihan";
 import { gambar } from "./gambar-layanan";
+import { usePilihan } from "./pilihan";
+
+const latar: Record<IdLayanan, string> = {
+  biasa: "bg-krem",
+  kilat: "bg-pink-tua text-white",
+  rapi: "bg-pink-muda",
+  tabel: "bg-pink-muda",
+  surat: "bg-krem",
+};
 
 export function KartuHarga({ id }: { id: IdLayanan }) {
   const l = cariLayanan(id);
   const Gambar = gambar[id];
   const { setPilih } = usePilihan();
-  const ref = useRef<HTMLAnchorElement>(null);
-  const lihat = useInView(ref, { once: true, amount: 0.6 });
-  const kilat = id === "kilat";
-  const besar = id === "biasa";
-
-  const ikuti = (e: PointerEvent<HTMLAnchorElement>) => {
-    const k = e.currentTarget.getBoundingClientRect();
-    e.currentTarget.style.setProperty("--mx", `${e.clientX - k.left}px`);
-    e.currentTarget.style.setProperty("--my", `${e.clientY - k.top}px`);
-  };
+  const lebar = !l.harga;
+  const redup = id === "kilat" ? "text-white/90" : "text-foreground/75";
 
   return (
-    <a
-      ref={ref}
-      href="#hitung"
-      data-lihat={lihat}
-      onClick={() => setPilih(id)}
-      onPointerMove={ikuti}
+    <article
       className={cn(
-        "group/kartu sorot muncul relative flex min-h-[14rem] flex-col justify-between overflow-hidden rounded-[2rem] p-6 shadow-kartu transition-transform duration-500 outline-none hover:-translate-y-1 focus-visible:ring-[3px] focus-visible:ring-ring/60 lg:col-span-2 lg:min-h-[26.5rem] lg:rounded-[2.75rem] lg:p-8",
-        besar && "bg-krem sm:col-span-2 lg:col-span-4",
-        kilat && "sinar terang bg-pink-tua text-white",
-        !besar && !kilat && "bg-white",
+        "group/kartu relative flex flex-col gap-5 rounded-[2rem] p-6 transition-transform duration-300 hover:-translate-y-1 has-[a:focus-visible]:ring-[3px] has-[a:focus-visible]:ring-ring/60 lg:p-7",
+        lebar ? "lg:col-span-3 lg:flex-row-reverse lg:items-center lg:justify-between" : "lg:col-span-2",
+        latar[id],
       )}
     >
-      <div className="relative z-10 flex items-start justify-between gap-4">
-        <div>
-          <h3 className="text-[22px] font-extrabold tracking-[-0.03em] lg:text-[26px]">{l.nama}</h3>
-          <p className={cn("mt-1 max-w-[17ch] text-[15px] leading-snug lg:max-w-[24ch] lg:text-base", kilat ? "text-white" : "text-muted-foreground")}>{l.ket}</p>
-        </div>
-        <span
-          className={cn(
-            "flex h-11 shrink-0 items-center gap-1.5 rounded-full pr-3 pl-4 text-[15px] font-semibold transition-colors duration-300",
-            kilat ? "bg-krem text-tinta" : "bg-foreground text-background group-hover/kartu:bg-primary",
-          )}
-        >
-          Pilih
-          <ArrowUpRight className="size-5 transition-transform duration-300 group-hover/kartu:translate-x-0.5 group-hover/kartu:-translate-y-0.5" />
-        </span>
-      </div>
-
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+      <div aria-hidden="true" className={cn("flex h-32 items-center", lebar && "lg:shrink-0")}>
         <Gambar />
       </div>
-
-      <div className="relative z-10">
-        <p className={cn("font-extrabold tracking-[-0.05em]", l.harga ? "text-[2.5rem] leading-none lg:text-[3.6rem]" : "text-[1.9rem] leading-none lg:text-[2.5rem]", besar && "lg:text-[5.75rem]")}>
-          {l.harga ? rupiah(l.harga) : "Tanya dulu"}
-        </p>
-        <p className={cn("mt-2 text-[15px] lg:text-base", kilat ? "text-white" : "text-muted-foreground")}>
-          {l.harga ? (
-            <>
-              per {l.satuan}
-              {l.waktu && (
-                <>
-                  , <strong className={cn("font-bold", !kilat && "text-foreground")}>jadi {l.waktu}</strong>
-                </>
-              )}
-            </>
-          ) : (
-            "harganya di chat"
-          )}
-        </p>
+      <div className="flex flex-1 flex-col">
+        <h3 className="text-[22px] leading-tight font-extrabold tracking-[-0.03em]">{l.nama}</h3>
+        <p className={cn("mt-1 leading-snug", redup)}>{l.ket}</p>
+        <div className="mt-auto flex items-end justify-between gap-4 pt-5">
+          <p>
+            <span className={cn("block leading-none font-extrabold tracking-[-0.045em]", l.harga ? "text-[2.6rem]" : "text-[1.9rem]")}>{l.harga ? rupiah(l.harga) : "Tanya dulu"}</span>
+            <span className={cn("mt-1.5 block", redup)}>{l.harga ? `per ${l.satuan}${l.waktu && `, jadi ${l.waktu}`}` : "harganya tergantung isi"}</span>
+          </p>
+          <a
+            href="#hitung"
+            aria-label={`Pilih ${l.nama}`}
+            onClick={() => setPilih(id)}
+            className={cn(
+              "flex h-11 shrink-0 items-center gap-1.5 rounded-full px-4 font-semibold outline-none after:absolute after:inset-0 after:rounded-[2rem]",
+              id === "kilat" ? "bg-white text-foreground" : "bg-foreground text-background",
+            )}
+          >
+            Pilih <ArrowRight className="size-4 transition-transform duration-300 group-hover/kartu:translate-x-0.5" />
+          </a>
+        </div>
       </div>
-    </a>
+    </article>
   );
 }

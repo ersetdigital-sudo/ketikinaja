@@ -19,8 +19,11 @@ export type Layanan = {
    ============================================================ */
 export const situs = {
   nama: "Ketikin Aja",
+  /** Alamat situs tanpa garis miring di akhir. Ganti kalau sudah pakai domain sendiri. */
+  url: "https://ketikinaja-three.vercel.app",
+  judul: "Jasa Ketik Online Mulai Rp2.500 per Halaman | Ketikin Aja",
   deskripsi:
-    "Kamu foto, aku ketik. Catatan tulisan tangan atau file berantakan jadi Word dan PDF yang rapi, mulai Rp2.500 per halaman.",
+    "Jasa ketik online dari foto, scan, atau tulisan tangan jadi Word dan PDF yang rapi. Mulai Rp2.500 per halaman, bisa jadi 1 hari. Pesan lewat WhatsApp.",
 
   /** Boleh ditulis 0812... atau 62812... Selama kosong, tombol kirim membuka penghitung harga. */
   whatsapp: "6289601062990",

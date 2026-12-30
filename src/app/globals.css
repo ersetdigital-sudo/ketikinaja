@@ -113,48 +113,6 @@
   }
 }
 
-/* sinar yang mengelilingi kartu */
-@property --sudut {
-  syntax: "<angle>";
-  initial-value: 0deg;
-  inherits: false;
-}
-.sinar::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  padding: 1.5px;
-  border-radius: inherit;
-  background: conic-gradient(from var(--sudut), transparent 58%, #ffc2cd 80%, #fff 90%, transparent 97%);
-  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
-  pointer-events: none;
-}
-
-/* cahaya yang ikut kursor */
-.sorot::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: radial-gradient(22rem circle at var(--mx, 50%) var(--my, 0%), rgb(255 225 229 / 0.85), transparent 65%);
-  opacity: 0;
-  transition: opacity 0.35s;
-  pointer-events: none;
-}
-.sorot.terang::after {
-  background: radial-gradient(22rem circle at var(--mx, 50%) var(--my, 0%), rgb(255 255 255 / 0.28), transparent 65%);
-}
-@media (hover: hover) {
-  .sorot:hover::after {
-    opacity: 1;
-  }
-}
-
-@keyframes putar-sinar {
-  to {
-    --sudut: 360deg;
-  }
-}
 @keyframes naik {
   from {
     opacity: 0;
@@ -187,9 +145,6 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .sinar::before {
-    animation: putar-sinar 5s linear infinite;
-  }
   .naik {
     animation: naik 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
     animation-delay: calc(var(--urut, 0) * 90ms);

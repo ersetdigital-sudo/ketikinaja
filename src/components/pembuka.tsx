@@ -21,7 +21,7 @@ export function Pembuka() {
             <span className="text-pink-tua">aku ketik.</span>
           </h1>
           <p className="naik mt-5 max-w-[38ch] text-lg leading-snug text-foreground/80 xl:text-xl xl:leading-snug" style={urut(1)}>
-            Catatan tulisan tangan atau file berantakan jadi Word dan PDF yang rapi. Pesannya cukup lewat WhatsApp.
+            Jasa ketik online buat catatan tulisan tangan atau file berantakan. Jadi Word dan PDF yang rapi, pesannya cukup lewat WhatsApp.
           </p>
           <div className="naik mt-7 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:gap-3" style={urut(2)}>
             <TombolUtama>Kirim fotonya sekarang</TombolUtama>

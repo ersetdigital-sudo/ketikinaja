@@ -1,4 +1,5 @@
 import { BarBawah } from "@/components/bar-bawah";
+import { DataTerstruktur } from "@/components/data-terstruktur";
 import { Contoh } from "@/components/contoh";
 import { Hitung } from "@/components/hitung";
 import { Harga } from "@/components/harga";
@@ -13,6 +14,7 @@ import { Tanya } from "@/components/tanya";
 export default function Halaman() {
   return (
     <PilihanProvider>
+      <DataTerstruktur />
       <Navigasi />
       <main>
         <Pembuka />

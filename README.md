@@ -18,6 +18,7 @@ Buka http://localhost:3000 di browser.
 | Mau ganti apa | Berkasnya |
 | --- | --- |
 | Nomor WhatsApp, harga, layanan, tanya jawab | `src/config/situs.ts` |
+| Alamat situs dan judul di Google | `url` dan `judul` di `src/config/situs.ts` |
 | Warna | bagian atas `src/app/globals.css` |
 | Judul dan kalimat pembuka | `src/components/pembuka.tsx` |
 | Logo | `src/components/logo.tsx`, ikon tab di `src/app/layout.tsx` |
