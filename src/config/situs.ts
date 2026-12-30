@@ -23,7 +23,7 @@ export const situs = {
     "Kamu foto, aku ketik. Catatan tulisan tangan atau file berantakan jadi Word dan PDF yang rapi, mulai Rp2.500 per halaman.",
 
   /** Boleh ditulis 0812... atau 62812... Selama kosong, tombol kirim membuka penghitung harga. */
-  whatsapp: "",
+  whatsapp: "6289601062990",
 
   /** true = tampilkan tanda "masih draf" selama nomor WhatsApp kosong. */
   draf: true,
