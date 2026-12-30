@@ -36,14 +36,14 @@ export function KartuHarga({ id }: { id: IdLayanan }) {
       className={cn(
         "group/kartu sorot muncul relative flex min-h-[14rem] flex-col justify-between overflow-hidden rounded-[2rem] p-6 shadow-kartu transition-transform duration-500 outline-none hover:-translate-y-1 focus-visible:ring-[3px] focus-visible:ring-ring/60 lg:col-span-2 lg:min-h-[26.5rem] lg:rounded-[2.75rem] lg:p-8",
         besar && "bg-krem sm:col-span-2 lg:col-span-4",
-        kilat && "sinar terang bg-primary text-white",
+        kilat && "sinar terang bg-pink-tua text-white",
         !besar && !kilat && "bg-white",
       )}
     >
       <div className="relative z-10 flex items-start justify-between gap-4">
         <div>
           <h3 className="text-[22px] font-extrabold tracking-[-0.03em] lg:text-[26px]">{l.nama}</h3>
-          <p className={cn("mt-1 max-w-[17ch] text-[15px] leading-snug lg:max-w-[24ch] lg:text-base", kilat ? "font-bold text-tinta" : "text-muted-foreground")}>{l.ket}</p>
+          <p className={cn("mt-1 max-w-[17ch] text-[15px] leading-snug lg:max-w-[24ch] lg:text-base", kilat ? "text-white" : "text-muted-foreground")}>{l.ket}</p>
         </div>
         <span
           className={cn(
@@ -64,7 +64,7 @@ export function KartuHarga({ id }: { id: IdLayanan }) {
         <p className={cn("font-extrabold tracking-[-0.05em]", l.harga ? "text-[2.5rem] leading-none lg:text-[3.6rem]" : "text-[1.9rem] leading-none lg:text-[2.5rem]", besar && "lg:text-[5.75rem]")}>
           {l.harga ? rupiah(l.harga) : "Tanya dulu"}
         </p>
-        <p className={cn("mt-2 text-[15px] lg:text-base", kilat ? "font-bold text-tinta" : "text-muted-foreground")}>
+        <p className={cn("mt-2 text-[15px] lg:text-base", kilat ? "text-white" : "text-muted-foreground")}>
           {l.harga ? (
             <>
               per {l.satuan}

@@ -17,14 +17,14 @@ import { usePilihan } from "./pilihan";
 const batas = (n: number) => Math.max(1, Math.min(999, Math.round(n) || 1));
 
 const tombolBulat = "grid size-11 cursor-pointer place-items-center rounded-full bg-foreground text-background transition-transform outline-none focus-visible:ring-[3px] focus-visible:ring-ring/60 active:scale-90";
-const tombolTeks = "flex h-11 cursor-pointer items-center gap-1.5 rounded-lg px-2 text-[15px] font-semibold outline-none focus-visible:ring-[3px] focus-visible:ring-white";
+const tombolTeks = "flex h-11 cursor-pointer items-center gap-1.5 rounded-lg px-2 text-[15px] font-semibold outline-none focus-visible:ring-[3px] focus-visible:ring-ring/60";
 
 /* Kertas di belakang nota. Muncul satu-satu begitu jumlahnya sampai "mulai". */
 const tumpukan = [
   { mulai: 35, gaya: "bg-krem rotate-[5deg] translate-x-2" },
-  { mulai: 20, gaya: "bg-pink-muda -rotate-[4.5deg] -translate-x-1" },
+  { mulai: 20, gaya: "bg-[#ffc9d2] -rotate-[4.5deg] -translate-x-1" },
   { mulai: 10, gaya: "bg-krem rotate-[3deg] translate-y-1" },
-  { mulai: 5, gaya: "bg-pink-muda -rotate-[2.5deg]" },
+  { mulai: 5, gaya: "bg-[#ffc9d2] -rotate-[2.5deg]" },
   { mulai: 2, gaya: "bg-krem rotate-[1.5deg]" },
 ];
 
@@ -117,7 +117,7 @@ export function Hitung() {
           </div>
         </form>
 
-        <div className="flex min-w-0 flex-col justify-between gap-10 overflow-hidden rounded-[2rem] bg-primary px-6 pt-10 pb-6 md:rounded-[2.75rem] md:px-12 md:pt-14 md:pb-10">
+        <div className="flex min-w-0 flex-col justify-between gap-10 overflow-hidden rounded-[2rem] bg-pink-muda px-6 pt-10 pb-6 md:rounded-[2.75rem] md:px-12 md:pt-14 md:pb-10">
           <div className="relative mx-auto w-full max-w-[27rem]">
             {tumpukan.map((k) => (
               <span

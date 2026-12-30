@@ -31,7 +31,7 @@ function Lembaran() {
 
 /* Urutannya mengikuti tanyaJawab. */
 const petak = [
-  { gaya: "bg-primary lg:col-span-2", singkat: "text-white" },
+  { gaya: "bg-pink-tua text-white lg:col-span-2" },
   { gaya: "bg-krem lg:col-span-4", Gambar: Ragu },
   { gaya: "bg-pink-muda lg:col-span-4", Gambar: Lembaran },
   { gaya: "bg-foreground text-background lg:col-span-2", singkat: "text-[#ffb9c6]" },
