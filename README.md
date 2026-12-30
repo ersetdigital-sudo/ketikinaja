@@ -67,31 +67,9 @@ npx shadcn@latest add dialog
 
 Hasilnya masuk ke `src/components/ui`. Kalau ditanya mau menimpa berkas yang sudah ada, pilih tidak, karena tombol dan slider di sini sudah disesuaikan.
 
-## Buku yang bisa dibalik (Page Flip, Kokonut UI)
+## Contoh sebelum dan sesudah
 
-Komponennya ada di `src/components/kokonutui/page-flip.tsx`, dan dipakai di bagian "Balik halamannya, lihat bedanya" (`src/components/buku-contoh.tsx`). Ganti isi bukunya di berkas `buku-contoh.tsx`, di daftar `halaman`.
-
-Memakainya di tempat lain:
-
-```tsx
-import PageFlip from "@/components/kokonutui/page-flip";
-
-<PageFlip
-  pages={[<Sampul key="1" />, <Tulisan key="2" />, <Ketikan key="3" />]}
-  onSpreadChange={(n) => console.log(n)}
-  className="mx-auto"
-/>
-```
-
-| Props | Isinya |
-| --- | --- |
-| `pages` | daftar halaman, urut dari sampul. Tiap halaman boleh berisi elemen apa saja |
-| `onSpreadChange` | dipanggil tiap halaman selesai dibalik, isinya nomor bukaan mulai dari 0 |
-| `className` dan atribut `div` lain | untuk mengatur pembungkusnya |
-
-Bukunya dibalik dengan digeser, diketuk, atau tombol panah di keyboard saat tombolnya terpilih. Kalau lebarnya di bawah 520px, yang tampil satu halaman. Untuk isi halaman pakai satuan `cqw` supaya ukuran hurufnya ikut lebar halaman.
-
-Berkasnya sudah diubah dari versi aslinya: warna, label bahasa Indonesia, ukuran tombol, serta cara menggeser dan menggulir di HP. Kalau perintah `npx shadcn@latest add https://kokonutui.com/r/page-flip.json` dijalankan lagi dan kamu pilih menimpa, perubahan itu hilang.
+Isinya ada di `src/components/contoh.tsx`, di daftar `contoh`. Tiap baris berisi pasangan tulisan tangan dan ketikannya, supaya sejajar waktu digeser.
 
 ## Sumber dan lisensi
 
@@ -105,7 +83,6 @@ Berkasnya sudah diubah dari versi aslinya: warna, label bahasa Indonesia, ukuran
 | Lucide | ikon | ISC |
 | class-variance-authority | varian tombol | Apache-2.0 |
 | clsx, tailwind-merge | penggabung kelas | MIT |
-| Page Flip dari [Kokonut UI](https://kokonutui.com), oleh @dorianbaffier | buku yang bisa dibalik | MIT |
 | Figtree, Caveat | huruf, berkas dan lisensinya di `src/huruf`. Caveat dipangkas ke huruf dasar | OFL-1.1 |
 
 Komponen di `src/components/ui` ditulis untuk proyek ini dengan pola shadcn/ui (MIT) di atas Radix UI. Logo, gambar di kartu, dan animasi catatan dibuat khusus untuk Ketikin Aja.

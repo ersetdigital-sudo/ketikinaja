@@ -1,5 +1,5 @@
 import { BarBawah } from "@/components/bar-bawah";
-import { BukuContoh } from "@/components/buku-contoh";
+import { Contoh } from "@/components/contoh";
 import { Hitung } from "@/components/hitung";
 import { Harga } from "@/components/harga";
 import { Kaki } from "@/components/kaki";
@@ -17,7 +17,7 @@ export default function Halaman() {
       <main>
         <Pembuka />
         <Harga />
-        <BukuContoh />
+        <Contoh />
         <Langkah />
         <Hitung />
         <Tanya />
