@@ -1,4 +1,4 @@
-import { Check, MessageCircle } from "lucide-react";
+import { MessageCircle } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { kirimFoto } from "@/lib/pesan";
@@ -15,13 +15,5 @@ export function TombolUtama({ children, variant = "pink", className }: { childre
         </span>
       </a>
     </Button>
-  );
-}
-
-export function Tenang({ children, className }: { children: string; className?: string }) {
-  return (
-    <p className={cn("flex items-center justify-center gap-2 text-[15px] font-medium", className)}>
-      <Check className="size-[18px] text-pink-tua" strokeWidth={2.6} /> {children}
-    </p>
   );
 }

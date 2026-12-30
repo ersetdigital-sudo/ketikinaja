@@ -82,9 +82,9 @@
 }
 
 @utility judul-besar {
-  font-size: clamp(3.9rem, 10vw, 7.9rem);
+  font-size: clamp(3.4rem, 6vw, 4.9rem);
   font-weight: 800;
-  line-height: 0.9;
+  line-height: 0.95;
   letter-spacing: -0.055em;
 }
 
@@ -111,14 +111,6 @@
   @media (min-width: 768px) {
     scroll-margin-top: -6.75rem;
   }
-}
-
-/* gradasi lembut dari putih telur, ke krem, ke pink */
-.latar-senja {
-  background:
-    radial-gradient(60% 34% at 88% 74%, rgb(247 86 124 / 0.5), transparent 72%),
-    radial-gradient(64% 30% at 8% 86%, rgb(247 86 124 / 0.62), transparent 74%),
-    linear-gradient(180deg, var(--telur) 0%, var(--krem) 34%, #ffeede 52%, #ffc6cd 78%, #fb8ba4 100%);
 }
 
 /* sinar yang mengelilingi kartu */
